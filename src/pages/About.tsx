@@ -12,7 +12,7 @@ import useIntersectionObserver from "../hooks/useIntersectionObserver";
 import scrollTo from "../utils/scrollTo";
 
 const About: React.FC = () => {
-  const [displayInfo, setDisplayInfo] = useState<JSX.Element | null>(null);
+  const [displayInfo, setDisplayInfo] = useState<React.JSX.Element | null>(null);
   const [activeButton, setActiveButton] = useState<string>("Me");
 
   useEffect(() => {
