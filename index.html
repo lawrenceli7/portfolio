@@ -5,6 +5,18 @@
     <link rel="icon" type="image/svg+xml" href="./logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lawrence Li</title>
+    <script>
+      try {
+        var theme = localStorage.getItem("theme");
+        if (
+          theme === "dark" ||
+          (theme !== "light" &&
+            matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
     <link rel="canonical" href="https://lawrenceli.dev/" />
     <meta name="description" content="Lawrence Li, software engineer and Boston University Computer Science graduate. Projects, experience and contact." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,8 +25,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-Fob6Mhwz.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CIdKWf2D.css">
+    <script type="module" crossorigin src="/assets/index-Bs4_al7Y.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BLxyy1fw.css">
   </head>
   <body>
     <div id="root"></div>
