@@ -18,10 +18,10 @@ export default [
       "Tailwind CSS",
       "Vitest",
       "JavaFX",
-      "Oracle",
+      "Springboot",
     ],
     databases: [
-      "Springboot",
+      "Oracle",
       "PostgreSQL",
       "SQLite",
       "MongoDB",

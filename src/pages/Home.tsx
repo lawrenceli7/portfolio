@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import React, { useRef } from "react";
+import React, { lazy, Suspense, useRef } from "react";
 import {
   FiArrowDown,
   FiGithub,
@@ -8,9 +8,11 @@ import {
   FiMapPin,
 } from "react-icons/fi";
 import { TypeAnimation } from "react-type-animation";
-import HeroScene from "../components/HeroScene";
 import useIntersectionObserver from "../hooks/useIntersectionObserver";
 import scrollTo from "../utils/scrollTo";
+
+// Loaded separately so three.js does not delay the first render.
+const HeroScene = lazy(() => import("../components/HeroScene"));
 
 const socialLinks = [
   {
@@ -44,8 +46,10 @@ const Home: React.FC = () => {
       transition={{ duration: 1.2, ease: "easeInOut" }}
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(20,184,166,0.18),transparent_28%),radial-gradient(circle_at_82%_28%,rgba(167,139,250,0.18),transparent_30%)] dark:bg-[radial-gradient(circle_at_20%_20%,rgba(20,184,166,0.16),transparent_30%),radial-gradient(circle_at_78%_22%,rgba(167,139,250,0.2),transparent_32%)]" />
-      <div className="absolute inset-y-24 right-[-15rem] hidden w-[34rem] opacity-90 md:block lg:right-[-3rem] xl:right-0">
-        <HeroScene />
+      <div className="absolute inset-y-24 -right-60 hidden w-136 opacity-90 md:block lg:-right-12 xl:right-0">
+        <Suspense fallback={null}>
+          <HeroScene />
+        </Suspense>
       </div>
 
       <div className="relative z-10 grid w-full items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
@@ -55,17 +59,17 @@ const Home: React.FC = () => {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <span className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-teal-200/70 bg-white/70 px-4 py-2 text-xs font-semibold text-teal-500 shadow-sm backdrop-blur sm:text-sm dark:border-white/10 dark:bg-white/5 dark:text-teal-100">
+          <span className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-teal-200/70 bg-white/70 px-4 py-2 text-xs font-semibold text-teal-500 shadow-xs backdrop-blur-sm sm:text-sm dark:border-white/10 dark:bg-white/5 dark:text-teal-100">
             <span className="h-2 w-2 rounded-full bg-teal-300 shadow-[0_0_16px_rgba(45,212,191,0.9)]" />
             Software Engineer
           </span>
-          <h1 className="max-w-4xl text-4xl font-black leading-[1.02] tracking-tight text-gray-500 sm:text-5xl md:text-6xl xl:text-7xl dark:text-white">
+          <h1 className="max-w-4xl text-4xl font-black leading-[1.02] tracking-tight text-gray-500 sm:text-5xl md:text-6xl xl:text-7xl dark:text-white sm:leading-none md:leading-none xl:leading-none">
             Building polished web experiences with{" "}
-            <span className="text-transparent bg-gradient-to-r from-teal-300 via-cyan-300 to-violet-300 bg-clip-text">
+            <span className="text-transparent bg-linear-to-r from-teal-300 via-cyan-300 to-violet-300 bg-clip-text">
               product sense.
             </span>
           </h1>
-          <div className="mt-5 min-h-[2rem] text-xl font-semibold text-gray-300 sm:text-2xl md:text-3xl dark:text-white/80">
+          <div className="mt-5 min-h-8 text-xl font-semibold text-gray-300 sm:text-2xl md:text-3xl dark:text-white/80">
             <TypeAnimation
               sequence={["Software that feels crisp and useful.", 2000]}
               wrapper="span"
@@ -89,7 +93,7 @@ const Home: React.FC = () => {
             </motion.button>
             <motion.button
               onClick={scrollTo("contact")}
-              className="w-full rounded-full border border-gray-300/70 bg-white/70 px-6 py-3 text-sm font-bold text-gray-500 backdrop-blur transition hover:border-teal-200 hover:text-teal-500 sm:w-auto dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-teal-200"
+              className="w-full rounded-full border border-gray-300/70 bg-white/70 px-6 py-3 text-sm font-bold text-gray-500 backdrop-blur-sm transition hover:border-teal-200 hover:text-teal-500 sm:w-auto dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-teal-200"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.97 }}
             >
@@ -103,7 +107,7 @@ const Home: React.FC = () => {
                 key={item.label}
                 href={item.href}
                 aria-label={item.label}
-                className="group inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white/80 text-xl text-gray-400 shadow-sm backdrop-blur transition hover:border-teal-200 hover:text-teal-400 dark:border-white/10 dark:bg-white/5 dark:text-white/70 dark:hover:text-teal-100"
+                className="group inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white/80 text-xl text-gray-400 shadow-xs backdrop-blur-sm transition hover:border-teal-200 hover:text-teal-400 dark:border-white/10 dark:bg-white/5 dark:text-white/70 dark:hover:text-teal-100"
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -123,7 +127,9 @@ const Home: React.FC = () => {
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.8 }}
         >
-          <HeroScene />
+          <Suspense fallback={null}>
+            <HeroScene />
+          </Suspense>
         </motion.div>
       </div>
 

@@ -54,7 +54,7 @@ const Nav: React.FC = () => {
           animate="visible"
         >
           {navItems.map((item, index) => (
-            <motion.li key={index} custom={index} variants={itemVariants}>
+            <motion.li key={item.label} custom={index} variants={itemVariants}>
               <motion.button
                 onClick={scrollTo(item.scrollTo)}
                 className="rounded-full px-2 py-2 font-semibold text-gray-300 transition hover:bg-teal-50 hover:text-teal-500 min-[430px]:px-3 dark:text-white/75 dark:hover:bg-white/10 dark:hover:text-white"
@@ -68,7 +68,7 @@ const Nav: React.FC = () => {
             </motion.li>
           ))}
           <motion.li
-            key={navItems.length}
+            key="theme"
             custom={navItems.length}
             variants={itemVariants}
             className="flex items-center gap-2"
@@ -76,6 +76,7 @@ const Nav: React.FC = () => {
             <motion.button
               type="button"
               onClick={handleThemeSwitch}
+              aria-label="Toggle color theme"
               className="rounded-full p-2 text-gray-300 transition hover:bg-teal-50 hover:text-teal-500 dark:text-white/75 dark:hover:bg-white/10 dark:hover:text-white"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
@@ -89,7 +90,7 @@ const Nav: React.FC = () => {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border border-white/70 bg-white/80 px-5 shadow-xl shadow-teal-900/5 backdrop-blur-xl dark:border-white/10 dark:bg-[#151821]/80">
           <div className="flex items-center gap-4">
             <motion.div
-              className="cursor-default bg-gradient-to-r from-teal-400 via-cyan-300 to-violet-300 bg-clip-text text-xl font-black text-transparent lg:text-2xl"
+              className="cursor-default bg-linear-to-r from-teal-400 via-cyan-300 to-violet-300 bg-clip-text text-xl font-black text-transparent lg:text-2xl"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
@@ -104,7 +105,7 @@ const Nav: React.FC = () => {
               animate="visible"
             >
               {navItems.map((item, index) => (
-                <motion.li key={index} custom={index} variants={itemVariants}>
+                <motion.li key={item.label} custom={index} variants={itemVariants}>
                   <motion.button
                     onClick={scrollTo(item.scrollTo)}
                     className="rounded-full px-4 py-2 font-semibold text-gray-300 transition hover:bg-teal-50 hover:text-teal-500 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white"
@@ -119,7 +120,7 @@ const Nav: React.FC = () => {
                 </motion.li>
               ))}
               <motion.li
-                key={navItems.length}
+                key="theme"
                 custom={navItems.length}
                 variants={itemVariants}
                 className="flex items-center gap-2"
@@ -127,6 +128,7 @@ const Nav: React.FC = () => {
                 <motion.button
                   type="button"
                   onClick={handleThemeSwitch}
+                  aria-label="Toggle color theme"
                   className="flex rounded-full p-2 text-gray-300 transition hover:bg-teal-50 hover:text-teal-500 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}

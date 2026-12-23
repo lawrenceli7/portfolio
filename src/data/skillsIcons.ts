@@ -1,9 +1,10 @@
 import { IconType } from "react-icons";
 import { DiRedis } from "react-icons/di";
 import { FaFigma, FaJava } from "react-icons/fa";
+import { GrOracle } from "react-icons/gr";
 import { IoHardwareChipOutline } from "react-icons/io5";
 import {
-  SiCss3,
+  SiCss,
   SiDjango,
   SiDocker,
   SiEclipseide,
@@ -19,7 +20,6 @@ import {
   SiMongoose,
   SiNextdotjs,
   SiNodedotjs,
-  SiOracle,
   SiPostgresql,
   SiPostman,
   SiPrisma,
@@ -41,7 +41,7 @@ const skillsIcons: { [key: string]: IconType } = {
   JavaScript: SiJavascript,
   TypeScript: SiTypescript,
   HTML: SiHtml5,
-  CSS: SiCss3,
+  CSS: SiCss,
   SQL: TbFileTypeSql,
   "Next.js": SiNextdotjs,
   "React.js": SiReact,
@@ -71,7 +71,7 @@ const skillsIcons: { [key: string]: IconType } = {
   Jira: SiJira,
   Eclipse: SiEclipseide,
   Springboot: SiSpringboot,
-  Oracle: SiOracle,
+  Oracle: GrOracle,
 };
 
 export default skillsIcons;

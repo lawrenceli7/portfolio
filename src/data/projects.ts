@@ -1,12 +1,12 @@
-import BattleNetworkGameImg from "../assets/battle-network-game.png";
+import BattleNetworkGameImg from "../assets/battle-network-game.webp";
 // import BlackjackImg from "../assets/blackjack.png";
-import ChatSphereImg from "../assets/chat-sphere.png";
-import JobNowImg from "../assets/job-now.png";
-import LogisimImg from "../assets/logisim.png";
-import PortfolioImg from "../assets/portfolio.png";
+import ChatSphereImg from "../assets/chat-sphere.webp";
+import JobNowImg from "../assets/job-now.webp";
+import LogisimImg from "../assets/logisim.webp";
+import PortfolioImg from "../assets/portfolio.webp";
 // import ThreadTalkImg from "../assets/thread-talk.png";
 // import TrackifyImg from "../assets/trackify.png";
-import TravelPlannerImg from "../assets/travel-planner.png";
+import TravelPlannerImg from "../assets/travel-planner.webp";
 // import WeatherAppImg from "../assets/weather-app.png";
 
 interface Project {
@@ -34,7 +34,7 @@ const projects: Project[] = [
       "JWT",
     ],
     link: "https://github.com/lawrenceli7/chat-sphere",
-    production: "https://chat-sphere-xky9.onrender.com/",
+    production: "https://github.com/lawrenceli7/chat-sphere",
     description:
       "An AI messaging application where users can message other users in real time with chatbot assistance.",
   },

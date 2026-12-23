@@ -35,7 +35,7 @@ const Education: React.FC<EducationItemProps> = ({
           whileHover={{ scale: 1.2 }}
         ></motion.div>
         <motion.div
-          className="flex flex-col gap-3 rounded-[1.35rem] border border-white/70 bg-white/85 p-4 shadow-xl shadow-teal-900/5 backdrop-blur sm:rounded-[1.5rem] sm:p-5 md:flex-row md:items-center md:justify-between dark:border-white/10 dark:bg-white/[0.06] dark:hover:border-teal-200"
+          className="flex flex-col gap-3 rounded-[1.35rem] border border-white/70 bg-white/85 p-4 shadow-xl shadow-teal-900/5 backdrop-blur-sm sm:rounded-3xl sm:p-5 md:flex-row md:items-center md:justify-between dark:border-white/10 dark:bg-white/6 dark:hover:border-teal-200"
           whileHover={{
             scale: 1.02,
             boxShadow: "0px 0px 15px rgba(0, 0, 0, 0.2)",
@@ -48,21 +48,21 @@ const Education: React.FC<EducationItemProps> = ({
                 {school}
               </div>
             </span>
-            <h3 className="text-base font-bold leading-tight text-gray-500 lg:text-lg dark:text-white">
+            <h3 className="text-base font-bold leading-tight text-gray-500 lg:text-lg dark:text-white lg:leading-7">
               {name}
             </h3>
             <div className="hidden text-lg md:block">|</div>
-            <h3 className="text-base font-semibold leading-tight text-gray-300 lg:text-lg dark:text-white/70">
+            <h3 className="text-base font-semibold leading-tight text-gray-300 lg:text-lg dark:text-white/70 lg:leading-7">
               {degree}
             </h3>
           </div>
-          <div className="my-1 flex items-center gap-2 text-sm font-semibold leading-tight text-gray-300 sm:text-base dark:text-white/60 md:my-0">
+          <div className="my-1 flex items-center gap-2 text-sm font-semibold leading-tight text-gray-300 sm:text-base dark:text-white/60 md:my-0 sm:leading-6">
             <IoCalendarOutline />
             {duration}
           </div>
         </motion.div>
         <motion.p
-          className="my-3 pl-1 text-sm font-normal leading-7 text-gray-300 sm:text-base dark:text-white/65"
+          className="my-3 pl-1 text-sm font-normal leading-7 text-gray-300 sm:text-base dark:text-white/65 sm:leading-6"
           whileHover={{ scale: 1.02 }}
         >
           {coursework}

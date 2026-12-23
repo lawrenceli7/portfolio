@@ -20,8 +20,8 @@ const Skills: React.FC<SkillsItemProps> = ({
     const IconComponent = skillsIcons[item];
     return (
       <motion.div
-        key={index}
-        className="inline-flex items-center gap-2 rounded-full border border-gray-100 bg-white/70 px-3 py-2 text-xs font-bold text-gray-300 shadow-sm transition hover:border-teal-200 hover:text-teal-500 lg:flex-col lg:text-sm dark:border-white/10 dark:bg-white/[0.04] dark:text-white/70 dark:hover:text-teal-100"
+        key={item}
+        className="inline-flex items-center gap-2 rounded-full border border-gray-100 bg-white/70 px-3 py-2 text-xs font-bold text-gray-300 shadow-xs transition hover:border-teal-200 hover:text-teal-500 lg:flex-col lg:text-sm dark:border-white/10 dark:bg-white/4 dark:text-white/70 dark:hover:text-teal-100"
         whileHover={{ scale: 1.1 }}
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -51,7 +51,7 @@ const Skills: React.FC<SkillsItemProps> = ({
         { title: "Tools", items: tools },
       ].map((section, index) => (
         <motion.section
-          key={index}
+          key={section.title}
           className="w-full"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 10 }}
@@ -60,7 +60,7 @@ const Skills: React.FC<SkillsItemProps> = ({
           <h1 className="mb-3 text-center text-base font-black tracking-tight text-gray-500 md:text-xl dark:text-white">
             {section.title}
           </h1>
-          <span className="flex flex-wrap items-center justify-center gap-2 rounded-[1.35rem] border border-white/70 bg-white/80 p-3 shadow-xl shadow-teal-900/5 backdrop-blur sm:min-h-40 sm:rounded-[1.5rem] dark:border-white/10 dark:bg-white/[0.06]">
+          <span className="flex flex-wrap items-center justify-center gap-2 rounded-[1.35rem] border border-white/70 bg-white/80 p-3 shadow-xl shadow-teal-900/5 backdrop-blur-sm sm:min-h-40 sm:rounded-3xl dark:border-white/10 dark:bg-white/6">
             {section.items.map(renderSkillItem)}
           </span>
         </motion.section>
