@@ -9,6 +9,7 @@ import {
 } from "react-icons/fi";
 import { TypeAnimation } from "react-type-animation";
 import useIntersectionObserver from "../hooks/useIntersectionObserver";
+import useMediaQuery from "../hooks/useMediaQuery";
 import scrollTo from "../utils/scrollTo";
 
 // Loaded separately so three.js does not delay the first render.
@@ -35,6 +36,14 @@ const socialLinks = [
 const Home: React.FC = () => {
   const homeRef = useRef<HTMLDivElement>(null);
   const isVisible = useIntersectionObserver(homeRef, { threshold: 0.1 });
+  // Matches the Tailwind "md" breakpoint.
+  const isWide = useMediaQuery("(min-width: 48rem)");
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const scene = (
+    <Suspense fallback={null}>
+      <HeroScene />
+    </Suspense>
+  );
 
   return (
     <motion.section
@@ -47,9 +56,7 @@ const Home: React.FC = () => {
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(20,184,166,0.18),transparent_28%),radial-gradient(circle_at_82%_28%,rgba(167,139,250,0.18),transparent_30%)] dark:bg-[radial-gradient(circle_at_20%_20%,rgba(20,184,166,0.16),transparent_30%),radial-gradient(circle_at_78%_22%,rgba(167,139,250,0.2),transparent_32%)]" />
       <div className="absolute inset-y-24 -right-60 hidden w-136 opacity-90 md:block lg:-right-12 xl:right-0">
-        <Suspense fallback={null}>
-          <HeroScene />
-        </Suspense>
+        {isWide && scene}
       </div>
 
       <div className="relative z-10 grid w-full items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
@@ -70,12 +77,16 @@ const Home: React.FC = () => {
             </span>
           </h1>
           <div className="mt-5 min-h-8 text-xl font-semibold text-gray-300 sm:text-2xl md:text-3xl dark:text-white/80">
-            <TypeAnimation
-              sequence={["Software that feels crisp and useful.", 2000]}
-              wrapper="span"
-              speed={45}
-              repeat={Infinity}
-            />
+            {reducedMotion ? (
+              "Software that feels crisp and useful."
+            ) : (
+              <TypeAnimation
+                sequence={["Software that feels crisp and useful.", 2000]}
+                wrapper="span"
+                speed={45}
+                repeat={Infinity}
+              />
+            )}
           </div>
           <p className="mt-4 max-w-2xl text-base leading-7 text-gray-300 md:text-lg md:leading-8 dark:text-white/70">
             I&apos;m Lawrence Li, a Boston University Computer Science graduate
@@ -127,9 +138,7 @@ const Home: React.FC = () => {
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.8 }}
         >
-          <Suspense fallback={null}>
-            <HeroScene />
-          </Suspense>
+          {!isWide && scene}
         </motion.div>
       </div>
 

@@ -69,9 +69,9 @@ const Contact: React.FC = () => {
         <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-200/70 bg-white/70 px-4 py-2 text-xs font-bold text-teal-500 shadow-xs backdrop-blur-sm sm:text-sm dark:border-white/10 dark:bg-white/5 dark:text-teal-100">
           Contact
         </span>
-        <h1 className="text-3xl font-black tracking-tight text-gray-500 sm:text-4xl md:text-5xl dark:text-white">
+        <h2 className="text-3xl font-black tracking-tight text-gray-500 sm:text-4xl md:text-5xl dark:text-white">
           Let&apos;s build something useful.
-        </h1>
+        </h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-gray-300 dark:text-white/60">
           Have a project, role, or collaboration in mind? Send a note and
           I&apos;ll get back to you.
@@ -89,9 +89,9 @@ const Contact: React.FC = () => {
             <span className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-gray-500 text-xl text-white dark:bg-white dark:text-gray-500">
               <CiMail />
             </span>
-            <h2 className="text-xl font-black leading-tight text-gray-500 sm:text-2xl dark:text-white sm:leading-8">
+            <h3 className="text-xl font-black leading-tight text-gray-500 sm:text-2xl dark:text-white sm:leading-8">
               Open to thoughtful web work and product-minded teams.
-            </h2>
+            </h3>
             <p className="mt-4 text-sm leading-7 text-gray-300 dark:text-white/60">
               I&apos;m especially interested in front-end engineering,
               full-stack products, and interfaces where craft and usability both

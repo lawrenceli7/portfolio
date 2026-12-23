@@ -15,9 +15,9 @@ const Project: React.FC = () => {
           <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-200/70 bg-white/70 px-4 py-2 text-xs font-bold text-teal-500 shadow-xs backdrop-blur-sm sm:text-sm dark:border-white/10 dark:bg-white/5 dark:text-teal-100">
             Selected work
           </span>
-          <h1 className="text-3xl font-black tracking-tight text-gray-500 sm:text-4xl md:text-5xl dark:text-white">
+          <h2 className="text-3xl font-black tracking-tight text-gray-500 sm:text-4xl md:text-5xl dark:text-white">
             Projects that pair engineering with usable product detail.
-          </h1>
+          </h2>
           <p className="mt-4 max-w-2xl text-base leading-7 text-gray-300 dark:text-white/60">
             A mix of full-stack applications, collaboration projects, systems
             work, and interface-heavy builds.

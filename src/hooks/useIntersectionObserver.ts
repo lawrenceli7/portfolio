@@ -11,8 +11,7 @@ const useIntersectionObserver = (
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-        } else {
-          setIsVisible(false);
+          observer.disconnect();
         }
       });
     }, options);

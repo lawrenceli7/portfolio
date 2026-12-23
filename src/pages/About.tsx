@@ -29,10 +29,10 @@ const panels: Record<Tab, React.JSX.Element> = {
             <FiCpu />
             Front-end focused, full-stack aware
           </span>
-          <h2 className="mb-5 text-2xl font-black leading-tight text-gray-500 sm:text-3xl md:text-4xl dark:text-white sm:leading-9 md:leading-10">
+          <h3 className="mb-5 text-2xl font-black leading-tight text-gray-500 sm:text-3xl md:text-4xl dark:text-white sm:leading-9 md:leading-10">
             I turn software ideas into interfaces that feel fast, clear, and
             human.
-          </h2>
+          </h3>
           <p className="mb-4">
             I'm Lawrence, a Computer Science graduate from Boston University. My
             main interests sit at the intersection of web development, software
@@ -78,9 +78,9 @@ const panels: Record<Tab, React.JSX.Element> = {
               <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-gray-500 text-white dark:bg-white dark:text-gray-500">
                 {item.icon}
               </div>
-              <h3 className="text-base font-black text-gray-500 dark:text-white">
+              <h4 className="text-base font-black text-gray-500 dark:text-white">
                 {item.title}
-              </h3>
+              </h4>
               <p className="mt-1 text-sm leading-6 text-gray-300 dark:text-white/60">
                 {item.body}
               </p>
@@ -173,9 +173,9 @@ const About: React.FC = () => {
         <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-200/70 bg-white/70 px-4 py-2 text-xs font-bold text-teal-500 shadow-xs backdrop-blur-sm sm:text-sm dark:border-white/10 dark:bg-white/5 dark:text-teal-100">
           Profile
         </span>
-        <h1 className="text-3xl font-black tracking-tight text-gray-500 sm:text-4xl md:text-5xl dark:text-white">
+        <h2 className="text-3xl font-black tracking-tight text-gray-500 sm:text-4xl md:text-5xl dark:text-white">
           About Lawrence
-        </h1>
+        </h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-gray-300 dark:text-white/60">
           A quick view of my background, skills, education, and experience.
         </p>
@@ -189,6 +189,7 @@ const About: React.FC = () => {
               : "border-gray-200 text-gray-300 dark:border-white/10"
           }`}
           onClick={() => setActiveButton("Me")}
+          aria-pressed={activeButton === "Me"}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
@@ -201,6 +202,7 @@ const About: React.FC = () => {
               : "border-gray-200 text-gray-300 dark:border-white/10"
           }`}
           onClick={() => setActiveButton("Education")}
+          aria-pressed={activeButton === "Education"}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
@@ -213,6 +215,7 @@ const About: React.FC = () => {
               : "border-gray-200 text-gray-300 dark:border-white/10"
           }`}
           onClick={() => setActiveButton("Experience")}
+          aria-pressed={activeButton === "Experience"}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
@@ -225,6 +228,7 @@ const About: React.FC = () => {
               : "border-gray-200 text-gray-300 dark:border-white/10"
           }`}
           onClick={() => setActiveButton("Skills")}
+          aria-pressed={activeButton === "Skills"}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
@@ -232,9 +236,9 @@ const About: React.FC = () => {
         </motion.button>
       </div>
       <div className="flex flex-col items-center">
-        <AnimatePresence>
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
-            key="info"
+            key={activeButton}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}

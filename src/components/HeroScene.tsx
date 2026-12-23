@@ -12,10 +12,13 @@ const HeroScene: React.FC = () => {
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
     camera.position.set(0, 0, 8);
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      // The scene is decoration, so browsers without WebGL simply skip it.
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x000000, 0);
     mount.appendChild(renderer.domElement);
@@ -43,7 +46,7 @@ const HeroScene: React.FC = () => {
         wireframe: true,
         transparent: true,
         opacity: 0.32,
-      })
+      }),
     );
     wireframe.scale.setScalar(1.018);
     group.add(wireframe);
@@ -61,7 +64,7 @@ const HeroScene: React.FC = () => {
     }
     particleGeometry.setAttribute(
       "position",
-      new THREE.BufferAttribute(positions, 3)
+      new THREE.BufferAttribute(positions, 3),
     );
 
     const particles = new THREE.Points(
@@ -71,7 +74,7 @@ const HeroScene: React.FC = () => {
         size: 0.035,
         transparent: true,
         opacity: 0.72,
-      })
+      }),
     );
     group.add(particles);
 
@@ -91,9 +94,14 @@ const HeroScene: React.FC = () => {
       camera.updateProjectionMatrix();
     };
 
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     let frameId = 0;
+    let onScreen = true;
     const clock = new THREE.Clock();
-    const animate = () => {
+    const render = () => {
       const elapsed = clock.getElapsedTime();
       group.rotation.y = elapsed * 0.12;
       group.rotation.x = Math.sin(elapsed * 0.35) * 0.12;
@@ -101,16 +109,38 @@ const HeroScene: React.FC = () => {
       wireframe.rotation.y = -elapsed * 0.08;
       particles.rotation.y = elapsed * 0.05;
       renderer.render(scene, camera);
+    };
+    const animate = () => {
+      render();
       frameId = window.requestAnimationFrame(animate);
     };
+    const stop = () => window.cancelAnimationFrame(frameId);
+    const start = () => {
+      stop();
+      if (!reducedMotion && onScreen) animate();
+    };
 
-    resize();
-    animate();
-    window.addEventListener("resize", resize);
+    const handleResize = () => {
+      resize();
+      render();
+    };
+
+    // Stop drawing once the hero has scrolled out of view.
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) start();
+      else stop();
+    });
+
+    handleResize();
+    start();
+    observer.observe(mount);
+    window.addEventListener("resize", handleResize);
 
     return () => {
-      window.cancelAnimationFrame(frameId);
-      window.removeEventListener("resize", resize);
+      stop();
+      observer.disconnect();
+      window.removeEventListener("resize", handleResize);
       geometry.dispose();
       material.dispose();
       wireframe.geometry.dispose();

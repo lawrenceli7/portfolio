@@ -57,9 +57,9 @@ const Skills: React.FC<SkillsItemProps> = ({
           animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 10 }}
           transition={{ delay: index * 0.3 }}
         >
-          <h1 className="mb-3 text-center text-base font-black tracking-tight text-gray-500 md:text-xl dark:text-white">
+          <h3 className="mb-3 text-center text-base font-black tracking-tight text-gray-500 md:text-xl dark:text-white">
             {section.title}
-          </h1>
+          </h3>
           <span className="flex flex-wrap items-center justify-center gap-2 rounded-[1.35rem] border border-white/70 bg-white/80 p-3 shadow-xl shadow-teal-900/5 backdrop-blur-sm sm:min-h-40 sm:rounded-3xl dark:border-white/10 dark:bg-white/6">
             {section.items.map(renderSkillItem)}
           </span>
