@@ -42,18 +42,20 @@ const ProjectItems: React.FC<ProjectItemsProps> = ({
           y: -8,
           boxShadow: "0px 24px 60px rgba(15, 23, 42, 0.14)",
         }}
-        className="group h-full overflow-hidden rounded-[1.35rem] border border-white/70 bg-white/85 shadow-2xl shadow-teal-900/5 backdrop-blur transition-transform duration-300 ease-in-out sm:rounded-[1.75rem] dark:border-white/10 dark:bg-white/[0.06] dark:hover:border-teal-200"
+        className="group h-full overflow-hidden rounded-[1.35rem] border border-white/70 bg-white/85 shadow-2xl shadow-teal-900/5 backdrop-blur-sm transition-transform duration-300 ease-in-out sm:rounded-[1.75rem] dark:border-white/10 dark:bg-white/6 dark:hover:border-teal-200"
       >
         <motion.div
-          className="relative aspect-[16/10] overflow-hidden bg-gray-100 dark:bg-white/5"
+          className="relative aspect-16/10 overflow-hidden bg-gray-100 dark:bg-white/5"
           whileHover={{ scale: 1.04 }}
         >
           <img
             src={imgURL}
             alt={`${title} screenshot`}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-gray-500/55 to-transparent opacity-0 transition group-hover:opacity-100" />
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-gray-500/55 to-transparent opacity-0 transition group-hover:opacity-100" />
         </motion.div>
         <div className="flex w-full flex-col p-4 sm:min-h-72 sm:p-5">
           <div className="flex items-start justify-between gap-3">
@@ -62,7 +64,7 @@ const ProjectItems: React.FC<ProjectItemsProps> = ({
                 Case Study
               </span>
               <motion.h3
-                className="mb-4 text-lg font-black leading-tight text-gray-500 md:mb-3 md:text-xl dark:text-white"
+                className="mb-4 text-lg font-black leading-tight text-gray-500 md:mb-3 md:text-xl dark:text-white md:leading-7"
                 whileHover={{ x: 2 }}
               >
                 {title}
@@ -81,7 +83,7 @@ const ProjectItems: React.FC<ProjectItemsProps> = ({
               </motion.button>
               <motion.button
                 onClick={handleGitHubClick}
-                className="rounded-full p-1 text-gray-300 transition hover:bg-teal-50 hover:text-[#2dba4e] dark:text-white/70 dark:hover:bg-white/10"
+                className="rounded-full p-1 text-gray-300 transition hover:bg-teal-50 hover:text-green dark:text-white/70 dark:hover:bg-white/10"
                 aria-label="GitHub Link"
                 whileHover={{ scale: 1.2, rotate: 15 }}
               >
@@ -90,18 +92,18 @@ const ProjectItems: React.FC<ProjectItemsProps> = ({
             </div>
           </div>
           <motion.p
-            className="mb-4 mt-2 flex-1 text-sm leading-7 text-gray-300 md:text-base dark:text-white/65"
+            className="mb-4 mt-2 flex-1 text-sm leading-7 text-gray-300 md:text-base dark:text-white/65 md:leading-6"
             whileHover={{ x: 2 }}
           >
             {description}
           </motion.p>
           <p className="flex flex-row flex-wrap items-center justify-start gap-2 text-xs md:text-sm">
-            {stack.map((item, index) => {
+            {stack.map((item) => {
               const IconComponent = projectIcons[item];
               return (
                 <motion.span
-                  key={index}
-                  className="inline-flex items-center gap-1 rounded-full border border-gray-100 bg-white/70 px-2.5 py-1 font-bold text-gray-300 transition-all duration-300 ease-in-out hover:border-teal-200 hover:text-teal-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/65 dark:hover:text-teal-100"
+                  key={item}
+                  className="inline-flex items-center gap-1 rounded-full border border-gray-100 bg-white/70 px-2.5 py-1 font-bold text-gray-300 transition-all duration-300 ease-in-out hover:border-teal-200 hover:text-teal-500 dark:border-white/10 dark:bg-white/4 dark:text-white/65 dark:hover:text-teal-100"
                   whileHover={{ scale: 1.1 }}
                 >
                   <IconComponent size={16} />

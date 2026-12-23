@@ -1,12 +1,89 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-* {
-  scroll-behavior: smooth;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-inter: inter, sans-serif;
+  --font-roboto: roboto, sans-serif;
+  --font-montserrat: montserrat, sans-serif;
+  --font-poppins: Poppins, sans-serif;
+  --font-shoulders: Big Shoulders Stencil Display, sans-serif;
+  --font-dosis: Dosis, sans-serif;
+
+  --color-teal-100: #b2d8d8;
+  --color-teal-200: #66b2b2;
+  --color-teal-300: #008080;
+  --color-teal-400: #006666;
+  --color-teal-500: #004c4c;
+
+  --color-gray-100: #999999;
+  --color-gray-200: #777777;
+  --color-gray-300: #555555;
+  --color-gray-400: #333333;
+  --color-gray-500: #111111;
+
+  --color-purple-100: #efbbff;
+  --color-purple-200: #d896ff;
+  --color-purple-300: #be29ec;
+  --color-purple-400: #800080;
+  --color-purple-500: #660066;
+
+  --color-blue: #0077b5;
+  --color-green: #2dba4e;
+  --color-red: #c71610;
+  --color-darkred: #822f2b;
+  --color-lightgray: #f8f8fa;
+  --color-footer: #16181d;
+  --color-nav: #16181d;
+  --color-contact: #16181d;
+  --color-navText: #f1f1f1;
+  --color-default: #23272f;
+
+  --text-underline-offset-5: 5px;
+
+  --animate-text: text 5s ease infinite;
+
+  --z-index-1000: 1000;
+
+  --height-2: 2px;
+  --height-nav: 70px;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+/* Must stay in the base layer: unlayered rules override every utility class. */
+@layer base {
+  * {
+    scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  canvas {
+    display: block;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 html,
@@ -25,10 +102,6 @@ body {
 .dark body,
 .dark #root {
   background: #0f1117;
-}
-
-canvas {
-  display: block;
 }
 
 @keyframes text {

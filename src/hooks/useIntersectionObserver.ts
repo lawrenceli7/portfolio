@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const useIntersectionObserver = (
-  elementRef: React.RefObject<HTMLElement>,
+  elementRef: React.RefObject<HTMLElement | null>,
   options: IntersectionObserverInit
 ) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -23,9 +23,7 @@ const useIntersectionObserver = (
     }
 
     return () => {
-      if (currentElement) {
-        observer.unobserve(currentElement);
-      }
+      observer.disconnect();
     };
   }, [elementRef, options]);
 
