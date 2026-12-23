@@ -8,6 +8,7 @@ import {
   IoMoon,
   IoSunnyOutline,
 } from "react-icons/io5";
+import useActiveSection from "../hooks/useActiveSection";
 import useIntersectionObserver from "../hooks/useIntersectionObserver";
 import { useTheme } from "../hooks/useTheme";
 import scrollTo from "../utils/scrollTo";
@@ -39,6 +40,8 @@ const Nav: React.FC = () => {
     { label: "Contact", icon: <IoMailUnread />, scrollTo: "contact" },
   ];
 
+  const activeSection = useActiveSection(navItems.map((item) => item.scrollTo));
+
   return (
     <motion.nav
       className="fixed left-0 top-0 z-1000 w-full px-3 pt-3 md:px-6"
@@ -57,7 +60,8 @@ const Nav: React.FC = () => {
             <motion.li key={item.label} custom={index} variants={itemVariants}>
               <motion.button
                 onClick={scrollTo(item.scrollTo)}
-                className="rounded-full px-2 py-2 font-semibold text-gray-300 transition hover:bg-teal-50 hover:text-teal-500 min-[430px]:px-3 dark:text-white/75 dark:hover:bg-white/10 dark:hover:text-white"
+                aria-current={activeSection === item.scrollTo ? "true" : undefined}
+                className="rounded-full px-2 py-2 font-semibold text-gray-300 transition hover:bg-teal-50 hover:text-teal-500 min-[430px]:px-3 dark:text-white/75 dark:hover:bg-white/10 dark:hover:text-white aria-[current]:bg-teal-100/30 aria-[current]:text-teal-500 dark:aria-[current]:bg-white/10 dark:aria-[current]:text-white"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 aria-label={item.label}
@@ -108,7 +112,8 @@ const Nav: React.FC = () => {
                 <motion.li key={item.label} custom={index} variants={itemVariants}>
                   <motion.button
                     onClick={scrollTo(item.scrollTo)}
-                    className="rounded-full px-4 py-2 font-semibold text-gray-300 transition hover:bg-teal-50 hover:text-teal-500 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white"
+                    aria-current={activeSection === item.scrollTo ? "true" : undefined}
+                    className="rounded-full px-4 py-2 font-semibold text-gray-300 transition hover:bg-teal-50 hover:text-teal-500 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white aria-[current]:bg-teal-100/30 aria-[current]:text-teal-500 dark:aria-[current]:bg-white/10 dark:aria-[current]:text-white"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                   >

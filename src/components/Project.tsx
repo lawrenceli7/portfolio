@@ -22,11 +22,6 @@ const ProjectItems: React.FC<ProjectItemsProps> = ({
   production,
   description,
 }) => {
-  const handleGitHubClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-    window.open(link, "_blank", "noopener,noreferrer");
-  };
-
   const projectRef = useRef<HTMLDivElement>(null);
   const isVisible = useIntersectionObserver(projectRef, { threshold: 0.1 });
 
@@ -60,9 +55,6 @@ const ProjectItems: React.FC<ProjectItemsProps> = ({
         <div className="flex w-full flex-col p-4 sm:min-h-72 sm:p-5">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <span className="mb-2 inline-flex rounded-full border border-teal-200/70 px-2.5 py-1 text-[0.68rem] font-black uppercase tracking-[0.18em] text-teal-500 dark:border-white/10 dark:text-teal-100">
-                Case Study
-              </span>
               <motion.h3
                 className="mb-4 text-lg font-black leading-tight text-gray-500 md:mb-3 md:text-xl dark:text-white md:leading-7"
                 whileHover={{ x: 2 }}
@@ -71,24 +63,29 @@ const ProjectItems: React.FC<ProjectItemsProps> = ({
               </motion.h3>
             </div>
             <div className="flex shrink-0 gap-2 sm:gap-3">
-              <motion.button
-                onClick={() =>
-                  window.open(production, "_blank", "noopener,noreferrer")
-                }
-                className="rounded-full p-1 text-gray-300 transition hover:bg-teal-50 hover:text-teal-500 dark:text-white/70 dark:hover:bg-white/10"
-                aria-label="Live Link"
+              {/* Some projects have no demo and only link to their code. */}
+              {production !== link && (
+                <motion.a
+                  href={production}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full p-1 text-gray-300 transition hover:bg-teal-50 dark:text-white/70 dark:hover:bg-white/10 hover:text-teal-500"
+                  aria-label={`${title} live demo`}
+                  whileHover={{ scale: 1.2, rotate: 15 }}
+                >
+                  <VscLiveShare size={25} />
+                </motion.a>
+              )}
+              <motion.a
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full p-1 text-gray-300 transition hover:bg-teal-50 dark:text-white/70 dark:hover:bg-white/10 hover:text-green"
+                aria-label={`${title} on GitHub`}
                 whileHover={{ scale: 1.2, rotate: 15 }}
               >
-                <VscLiveShare size={25} className="mb-4" />
-              </motion.button>
-              <motion.button
-                onClick={handleGitHubClick}
-                className="rounded-full p-1 text-gray-300 transition hover:bg-teal-50 hover:text-green dark:text-white/70 dark:hover:bg-white/10"
-                aria-label="GitHub Link"
-                whileHover={{ scale: 1.2, rotate: 15 }}
-              >
-                <FaGithub size={25} className="mb-4" />
-              </motion.button>
+                <FaGithub size={25} />
+              </motion.a>
             </div>
           </div>
           <motion.p
